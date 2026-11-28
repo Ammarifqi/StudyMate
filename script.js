@@ -1,4 +1,3 @@
-
 // ==================================
 // STUDYMATE JAVASCRIPT
 // ==================================
@@ -155,8 +154,25 @@ let weeklyGoal = Number.isInteger(savedWeeklyGoal) &&
 let remindersEnabled =
     localStorage.getItem("studymate_reminders_enabled") === "true";
 
+// Focus sessions completed per task (kept on this device only)
+let taskSessions = {};
+try {
+    const storedTaskSessions = JSON.parse(
+        localStorage.getItem("studymate_task_sessions") || "{}"
+    );
+    if (storedTaskSessions && typeof storedTaskSessions === "object" &&
+        !Array.isArray(storedTaskSessions)) {
+        taskSessions = storedTaskSessions;
+    }
+} catch (error) {
+    taskSessions = {};
+}
+// Task chosen for the current focus session (not saved between visits)
+let focusTaskId = "";
+
 function saveData() {
     localStorage.setItem("studymate_tasks", JSON.stringify(tasks));
+    localStorage.setItem("studymate_task_sessions", JSON.stringify(taskSessions));
     localStorage.setItem("studymate_sessions", sessions);
     localStorage.setItem("studymate_session_history", JSON.stringify(sessionHistory));
 }
@@ -534,7 +550,7 @@ function updateAccountModal() {
 
     if (!configured) {
         authStatus.textContent =
-            "This web is only prototype, the data cannot be saved!";
+            "Sign-in and cross-device sync are not available in this prototype. Your tasks are saved in this browser on this device only.";
     } else if (signedIn) {
         authStatus.textContent = "";
     } else {
@@ -564,7 +580,7 @@ async function initializeSync() {
     updateAccountButton();
 
     if (!isSupabaseConfigured()) {
-        setSyncStatus("Local-only mode. Configure Supabase to sync tasks across devices.");
+        setSyncStatus("Local-only mode: tasks are saved on this device.");
         return;
     }
 
@@ -864,6 +880,9 @@ function taskHTML(task) {
                             day: "numeric",
                             month: "short"
                         })}
+                    ${taskSessions[task.id]
+                        ? ` · ${taskSessions[task.id]} focus session${taskSessions[task.id] === 1 ? "" : "s"}`
+                        : ""}
                 </div>
             </div>
 
@@ -927,6 +946,25 @@ document.addEventListener("click", event => {
 // ==================================
 // DASHBOARD AND PROGRESS
 // ==================================
+
+function updateFocusTaskOptions() {
+    const openTasks = tasks.filter(task => !task.completed);
+    if (focusTaskId &&
+        !openTasks.some(task => String(task.id) === focusTaskId)) {
+        focusTaskId = "";
+    }
+    const options = ["<option value=\"\">No task selected</option>"]
+        .concat(openTasks.map(task =>
+            `<option value="${escapeHTML(task.id)}">${escapeHTML(task.name)}</option>`
+        ))
+        .join("");
+    ["focusTaskSelect", "dashboardFocusTask"].forEach(id => {
+        const select = $(id);
+        if (!select) return;
+        select.innerHTML = options;
+        select.value = focusTaskId;
+    });
+}
 
 function render() {
 
@@ -1018,6 +1056,7 @@ function render() {
             ? "<p>No tasks yet. Add your first task!</p>"
             : "<p>No tasks match these filters.</p>");
 
+    updateFocusTaskOptions();
     checkDueTaskReminders();
 
 }
@@ -1555,7 +1594,7 @@ const MAX_SUMMARY_TRANSCRIPT_LENGTH = 30000;
 $("summarizeLecture").addEventListener("click", async () => {
     const transcript = $("lectureTranscript").value.trim();
     if (!transcript) {
-        summaryStatus.textContent = "The  generated ai summary is not available for now because this web is a protorype.";
+        summaryStatus.textContent = "Record or paste a transcript first, then generate a summary.";
         $("lectureTranscript").focus();
         return;
     }
@@ -1580,7 +1619,7 @@ $("summarizeLecture").addEventListener("click", async () => {
             throw new Error("Connect to the internet to generate an AI summary.");
         }
         if (!isSupabaseConfigured()) {
-            throw new Error("Configure Supabase and deploy the AI summary function first.");
+            throw new Error("AI summaries are not available in this prototype yet.");
         }
 
         const session = await getValidAuthSession();
@@ -1786,13 +1825,50 @@ function startTimer() {
                 sessions++;
                 sessionHistory.push(localDate());
 
+                const linkedTask = tasks.find(
+                    task => String(task.id) === focusTaskId
+                );
+                if (linkedTask) {
+                    taskSessions[linkedTask.id] =
+                        (taskSessions[linkedTask.id] || 0) + 1;
+                }
+
                 saveData();
 
                 render();
 
-                alert("Focus session completed! Take a short break.");
+                const taskNote = linkedTask
+                    ? ` on "${linkedTask.name}"`
+                    : "";
+
+                if ($("autoBreak").checked) {
+
+                    isBreak = true;
+                    duration = 5 * 60;
+                    remaining = duration;
+                    updateDurationControls();
+                    updateTimerDisplay();
+
+                    alert(`Focus session completed${taskNote}! Your 5-minute break starts now.`);
+
+                    startTimer();
+
+                } else {
+
+                    remaining = duration;
+                    updateTimerDisplay();
+
+                    alert(`Focus session completed${taskNote}! Take a short break.`);
+
+                }
 
             } else {
+
+                isBreak = false;
+                duration = focusDurationMinutes * 60;
+                remaining = duration;
+                updateDurationControls();
+                updateTimerDisplay();
 
                 alert("Break completed! Ready to focus again?");
 
@@ -1889,6 +1965,31 @@ $("decreaseFocusDuration").onclick = () => {
 $("increaseFocusDuration").onclick = () => {
     setFocusDuration(focusDurationMinutes + 5);
 };
+
+// Task link and automatic break
+
+function setFocusTask(value) {
+    focusTaskId = String(value || "");
+    updateFocusTaskOptions();
+}
+
+$("focusTaskSelect").addEventListener("change", event => {
+    setFocusTask(event.target.value);
+});
+
+$("dashboardFocusTask").addEventListener("change", event => {
+    setFocusTask(event.target.value);
+});
+
+$("autoBreak").checked =
+    localStorage.getItem("studymate_auto_break") !== "false";
+
+$("autoBreak").addEventListener("change", event => {
+    localStorage.setItem(
+        "studymate_auto_break",
+        event.target.checked ? "true" : "false"
+    );
+});
 
 // Timer modes
 
