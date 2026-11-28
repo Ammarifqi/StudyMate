@@ -1,0 +1,57 @@
+# StudyMate
+
+A student productivity prototype that puts tasks, a focus timer, a weekly planner and lecture notes in one web page.
+
+**Live site:** https://ammarifqi.github.io/StudyMate/
+
+> **Status: prototype.** Some features are still in progress (see the table below).
+
+## Features
+
+| Feature | Status | Notes |
+|---|---|---|
+| Task list with priority, category, due date, search, filter and sort | Working | Saved in this browser on this device |
+| Export tasks to CSV, back up tasks as JSON | Working | There is no import/restore yet |
+| Focus timer (5-180 min, default 25) with a 5-minute break | Working | Can be linked to a task; the break can start automatically |
+| Weekly study planner | Working | Add and remove activities; saved on this device |
+| Weekly focus goal and progress report | Working | Counts tasks and focus sessions |
+| Lecture timetable and audio recording | Working | Needs microphone permission and HTTPS or localhost |
+| Live transcription | Depends on browser | May use the browser's online speech service |
+| AI summary of a transcript | Not enabled | Needs a Supabase project and the `summarize-lecture` function (see `SETUP.md`) |
+| Sign-in and sync across devices | Not enabled | Needs a Supabase project (see `SETUP.md`) |
+| Install as an app (PWA) | Working | Offline app shell |
+
+## Run it locally
+
+No build step is needed. From this folder run:
+
+```
+python3 -m http.server 8000
+```
+
+then open http://localhost:8000. Use `http://localhost` (or HTTPS) rather than opening the file directly, because the microphone, notifications and the service worker need a secure context.
+
+## Where your data is stored
+
+Tasks, focus sessions, the planner, lecture notes and settings are stored in your browser (local storage), and recordings in IndexedDB. Nothing is sent anywhere unless you turn on sync or ask for an AI summary. Clearing your browser data removes it, so use **Backup JSON** to keep a copy of your tasks.
+
+## Project files
+
+| File | Purpose |
+|---|---|
+| `index.html` | Page structure |
+| `style.css` | Styles, light/dark themes |
+| `script.js` | App logic |
+| `service-worker.js`, `manifest.webmanifest`, icons | Offline use and installation |
+| `supabase-config.js`, `supabase-schema.sql`, `SETUP.md` | Optional sync and AI summary setup |
+
+## Known limitations
+
+- Feature access does not prove better grades. Controlled user trials would be needed to measure learning impact.
+- Transcription quality and speed depend on the browser.
+- Mobile layouts need more testing.
+- There is no automated test suite yet.
+
+## Author
+
+Ammar Rifqi
