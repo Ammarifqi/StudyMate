@@ -53,9 +53,10 @@
               role="status"
               aria-live="polite"
             ></p>
-            <p class="sync-status" font-style="italic" id="prototypeNotice">
-              This web is only the prototype, all the data will not be saved,
-              and not all the features are implemented!!!
+            <p class="sync-status" style="font-style: italic" id="prototypeNotice">
+              Prototype: your tasks, focus sessions and notes are saved in this
+              browser on this device only (no sign-in or sync yet), and some
+              features are still in progress.
             </p>
           </div>
           <div class="topbar-actions">
@@ -160,6 +161,12 @@
                 <p>Stay focused and productive.</p>
                 <div class="timer" id="dashboardTimer">25:00</div>
                 <p id="dashboardTimerMode">FOCUS SESSION</p>
+                <div class="focus-task-picker">
+                  <label for="dashboardFocusTask">Focusing on</label>
+                  <select id="dashboardFocusTask">
+                    <option value="">No task selected</option>
+                  </select>
+                </div>
                 <button class="white-btn" id="dashboardStart">
                   Start Focus
                 </button>
@@ -554,6 +561,13 @@
             <div class="timer large-timer" id="mainTimer">25:00</div>
             <h3 id="timerMode">FOCUS SESSION</h3>
 
+            <div class="focus-task-picker">
+              <label for="focusTaskSelect">Focusing on</label>
+              <select id="focusTaskSelect">
+                <option value="">No task selected</option>
+              </select>
+            </div>
+
             <div class="timer-controls">
               <button class="primary-btn" id="startTimer">Start</button>
               <button class="secondary-btn" id="pauseTimer">Pause</button>
@@ -604,6 +618,11 @@
               <button class="secondary-btn" id="breakMode">5 Min Break</button>
             </div>
 
+            <label class="auto-break">
+              <input type="checkbox" id="autoBreak" checked />
+              Start the 5-minute break automatically after a focus session
+            </label>
+
             <p class="timer-help">
               Choose a study length that works for you, then take a 5-minute
               break.
@@ -645,7 +664,7 @@
           </div>
         </section>
 
-        <footer>StudyMate | ©ammar rifqi | Prototype</footer>
+        <footer>StudyMate | © 2026445578 | ammar rifqi | Prototype</footer>
       </main>
     </div>
 
