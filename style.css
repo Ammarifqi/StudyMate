@@ -1922,3 +1922,8 @@ body[data-theme="dark"] .theme-toggle {
     grid-column: 1 / -1;
   }
 }
+
+#summarizeLecture:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

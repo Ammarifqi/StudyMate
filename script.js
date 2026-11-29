@@ -1666,6 +1666,13 @@ $("stopRecording").addEventListener("click", () => {
 
 const MAX_SUMMARY_TRANSCRIPT_LENGTH = 30000;
 
+if (!isSupabaseConfigured()) {
+    const aiSummaryButton = $("summarizeLecture");
+    aiSummaryButton.disabled = true;
+    aiSummaryButton.textContent = "AI summary (planned)";
+    aiSummaryButton.title = "AI summaries are not enabled in this prototype yet.";
+}
+
 $("summarizeLecture").addEventListener("click", async () => {
     const transcript = $("lectureTranscript").value.trim();
     if (!transcript) {

@@ -7,7 +7,8 @@ import json, os, socket, subprocess, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parent.parent
+HERE = Path(__file__).resolve().parent
+ROOT = HERE if (HERE / "index.html").exists() else HERE.parent   # works from the repo root or tests/
 PAGES = ["dashboard", "tasks", "planner", "lectures", "focus", "progress"]
 failures = []
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = "studymate-shell-v17";
+const CACHE_NAME = "studymate-shell-v18";
 const APP_SHELL = [
   "./index.html",
   "./style.css",

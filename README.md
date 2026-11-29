@@ -6,6 +6,18 @@ A student productivity prototype that puts tasks, a focus timer, a weekly planne
 
 > **Status: prototype.** Some features are still in progress (see the table below).
 
+## Screenshots
+
+![Dashboard](docs/screenshot-dashboard.png)
+
+| Tasks | Weekly planner |
+|---|---|
+| ![My Tasks](docs/screenshot-tasks.png) | ![Weekly planner](docs/screenshot-planner.png) |
+
+| Focus timer | On a phone |
+|---|---|
+| ![Focus timer](docs/screenshot-focus.png) | <img src="docs/screenshot-mobile.png" alt="StudyMate on a phone" width="260"> |
+
 ## Features
 
 | Feature | Status | Notes |
@@ -54,13 +66,18 @@ Tasks, focus sessions, the planner, lecture notes and settings are stored in you
 
 ## Tests
 
-A browser test script covers the timer, task link, planner, JSON import and phone-width layout:
+Two browser test scripts cover the timer, task link, planner, JSON import, phone-width layout, tasks, filters, exports, weekly goal, theme and lecture timetable:
 
 ```
 pip install playwright
 playwright install chromium
 python3 tests/browser_test.py
+python3 tests/features_test.py
 ```
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
 
 ## Author
 
