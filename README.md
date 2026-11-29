@@ -11,7 +11,7 @@ A student productivity prototype that puts tasks, a focus timer, a weekly planne
 | Feature | Status | Notes |
 |---|---|---|
 | Task list with priority, category, due date, search, filter and sort | Working | Saved in this browser on this device |
-| Export tasks to CSV, back up tasks as JSON | Working | There is no import/restore yet |
+| Export tasks to CSV, back up tasks as JSON, import a JSON backup | Working | Import adds tasks that are not already in the list |
 | Focus timer (5-180 min, default 25) with a 5-minute break | Working | Can be linked to a task; the break can start automatically |
 | Weekly study planner | Working | Add and remove activities; saved on this device |
 | Weekly focus goal and progress report | Working | Counts tasks and focus sessions |
@@ -50,7 +50,17 @@ Tasks, focus sessions, the planner, lecture notes and settings are stored in you
 - Feature access does not prove better grades. Controlled user trials would be needed to measure learning impact.
 - Transcription quality and speed depend on the browser.
 - Mobile layouts need more testing.
-- There is no automated test suite yet.
+- Tested in desktop Chromium and at phone width (375px) only; other browsers and real phones are untested.
+
+## Tests
+
+A browser test script covers the timer, task link, planner, JSON import and phone-width layout:
+
+```
+pip install playwright
+playwright install chromium
+python3 tests/browser_test.py
+```
 
 ## Author
 

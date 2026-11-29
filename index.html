@@ -53,7 +53,11 @@
               role="status"
               aria-live="polite"
             ></p>
-            <p class="sync-status" style="font-style: italic" id="prototypeNotice">
+            <p
+              class="sync-status"
+              style="font-style: italic"
+              id="prototypeNotice"
+            >
               Prototype: your tasks, focus sessions and notes are saved in this
               browser on this device only (no sign-in or sync yet), and some
               features are still in progress.
@@ -170,7 +174,12 @@
                 <button class="white-btn" id="dashboardStart">
                   Start Focus
                 </button>
-                <p class="timer-notice" id="dashboardTimerNotice" role="status" aria-live="polite"></p>
+                <p
+                  class="timer-notice"
+                  id="dashboardTimerNotice"
+                  role="status"
+                  aria-live="polite"
+                ></p>
               </div>
 
               <div class="card motivation">
@@ -230,6 +239,15 @@
                 <button class="secondary-btn" id="backupJsonBtn" type="button">
                   Backup JSON
                 </button>
+                <button class="secondary-btn" id="importJsonBtn" type="button">
+                  Import JSON
+                </button>
+                <input
+                  id="importJsonInput"
+                  type="file"
+                  accept="application/json,.json"
+                  hidden
+                />
                 <button class="secondary-btn" id="reminderToggle" type="button">
                   Enable reminders
                 </button>
@@ -573,7 +591,12 @@
               <button class="secondary-btn" id="resetTimer">Reset</button>
             </div>
 
-            <p class="timer-notice" id="timerNotice" role="status" aria-live="polite"></p>
+            <p
+              class="timer-notice"
+              id="timerNotice"
+              role="status"
+              aria-live="polite"
+            ></p>
 
             <fieldset class="timer-duration-setting">
               <legend>Study duration</legend>
@@ -665,7 +688,7 @@
           </div>
         </section>
 
-        <footer>StudyMate | © 2026445578 | ammar rifqi | Prototype</footer>
+        <footer>StudyMate | ©ammar rifqi | Prototype</footer>
       </main>
     </div>
 

@@ -842,7 +842,7 @@ $("taskForm").addEventListener("submit", event => {
     $("taskForm").reset();
     closeModal();
 
-    alert("Task added successfully!");
+    $("taskActionStatus").textContent = "Task added.";
 
 });
 
@@ -1119,6 +1119,80 @@ $("backupJsonBtn").addEventListener("click", () => {
         "application/json"
     );
     $("taskActionStatus").textContent = "StudyMate JSON backup downloaded.";
+});
+
+function isValidImportedTask(item) {
+    return Boolean(item) && typeof item === "object" &&
+        (typeof item.id === "number" || typeof item.id === "string") &&
+        typeof item.name === "string" &&
+        item.name.trim().length >= 1 && item.name.trim().length <= 200 &&
+        typeof item.date === "string" &&
+        /^\d{4}-\d{2}-\d{2}$/.test(item.date) &&
+        !Number.isNaN(Date.parse(item.date)) &&
+        ["High", "Medium", "Low"].includes(item.priority) &&
+        typeof item.category === "string" &&
+        item.category.trim().length >= 1 && item.category.trim().length <= 40 &&
+        typeof item.completed === "boolean";
+}
+
+$("importJsonBtn").addEventListener("click", () => {
+    $("importJsonInput").click();
+});
+
+$("importJsonInput").addEventListener("change", async event => {
+    const status = $("taskActionStatus");
+    const file = event.target.files[0];
+    event.target.value = "";
+    if (!file) return;
+
+    if (file.size > 2 * 1024 * 1024) {
+        status.textContent = "That file is too large to be a StudyMate backup.";
+        return;
+    }
+
+    try {
+        let data;
+        try {
+            data = JSON.parse(await file.text());
+        } catch (parseError) {
+            throw new Error("that file is not valid JSON.");
+        }
+        if (!data || data.format !== "StudyMate backup" ||
+            !Array.isArray(data.tasks)) {
+            throw new Error("this is not a StudyMate backup file.");
+        }
+
+        const knownIds = new Set(tasks.map(task => String(task.id)));
+        let added = 0;
+        let skipped = 0;
+
+        data.tasks.forEach(item => {
+            if (!isValidImportedTask(item) || knownIds.has(String(item.id))) {
+                skipped++;
+                return;
+            }
+            const task = {
+                id: item.id,
+                name: item.name.trim(),
+                date: item.date,
+                priority: item.priority,
+                category: item.category.trim(),
+                completed: item.completed
+            };
+            tasks.push(task);
+            knownIds.add(String(task.id));
+            syncTaskChange({ type: "upsert", id: task.id, task });
+            added++;
+        });
+
+        saveData();
+        render();
+        status.textContent =
+            `Imported ${added} task${added === 1 ? "" : "s"}; ` +
+            `skipped ${skipped} (already here or not valid).`;
+    } catch (error) {
+        status.textContent = `Could not import: ${error.message}`;
+    }
 });
 
 function updateReminderControl() {
