@@ -1927,3 +1927,137 @@ body[data-theme="dark"] .theme-toggle {
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+/* ==================================
+   FLASHCARDS
+   ================================== */
+.flashcard-stats {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 18px;
+}
+.flashcard-study {
+  min-height: 90px;
+}
+.flashcard-message {
+  margin: 4px 0 14px;
+  font-size: 14px;
+}
+.flashcard-progress {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.flashcard-face {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--soft-surface);
+}
+.flashcard-label {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.flashcard-text {
+  margin: 0 0 14px;
+  font-size: 18px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.flashcard-text:last-child {
+  margin-bottom: 0;
+}
+.flashcard-answer {
+  color: var(--primary);
+}
+.flashcard-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.flashcard-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+.flashcard-form label {
+  font-size: 12px;
+  font-weight: 650;
+}
+.flashcard-form input,
+.flashcard-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--white);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+.flashcard-form textarea {
+  resize: vertical;
+}
+.flashcard-form input:focus-visible,
+.flashcard-form textarea:focus-visible,
+.flashcard-study button:focus-visible,
+.flashcard-actions button:focus-visible,
+.flashcard-row .delete-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.flashcard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.flashcard-hint {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.flashcard-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.flashcard-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+}
+.flashcard-row h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.flashcard-row p {
+  margin: 0 0 4px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.flashcard-row .flashcard-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+@media (max-width: 650px) {
+  .flashcard-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .flashcard-text {
+    font-size: 16px;
+  }
+}

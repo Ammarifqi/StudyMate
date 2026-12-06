@@ -31,6 +31,7 @@
           <button class="nav-btn" data-page="tasks">My Tasks</button>
           <button class="nav-btn" data-page="planner">Study Planner</button>
           <button class="nav-btn" data-page="lectures">Lectures & Notes</button>
+          <button class="nav-btn" data-page="flashcards">Flashcards</button>
           <button class="nav-btn" data-page="focus">Focus Timer</button>
           <button class="nav-btn" data-page="progress">My Progress</button>
         </nav>
@@ -569,6 +570,62 @@
           </div>
         </section>
 
+        <!-- FLASHCARDS -->
+        <section class="page" id="flashcards">
+          <div class="card">
+            <h2>Flashcards</h2>
+            <p>
+              Test your memory. Cards you know come back later, and cards you
+              miss come back sooner.
+            </p>
+
+            <div class="stats flashcard-stats">
+              <div class="stat-card">
+                <p>Due today</p>
+                <h2 id="cardsDue">0</h2>
+              </div>
+              <div class="stat-card">
+                <p>Total cards</p>
+                <h2 id="cardsTotal">0</h2>
+              </div>
+              <div class="stat-card">
+                <p>Mastered</p>
+                <h2 id="cardsMastered">0</h2>
+              </div>
+            </div>
+
+            <div class="flashcard-study" id="flashcardStudy"></div>
+          </div>
+
+          <div class="card">
+            <h2>Add cards</h2>
+            <form class="flashcard-form" id="flashcardForm">
+              <label for="cardFront">Question</label>
+              <input id="cardFront" type="text" maxlength="200" autocomplete="off"
+                placeholder="e.g. What is photosynthesis?" required />
+              <label for="cardBack">Answer</label>
+              <textarea id="cardBack" maxlength="500" rows="3"
+                placeholder="e.g. How plants turn light, water and carbon dioxide into sugar and oxygen." required></textarea>
+              <div class="flashcard-actions">
+                <button class="primary-btn" type="submit">Add card</button>
+                <button class="secondary-btn" type="button" id="cardsFromNotes">Make cards from my notes</button>
+                <button class="secondary-btn" type="button" id="exportCards">Export CSV</button>
+              </div>
+            </form>
+            <p class="flashcard-hint">
+              Notes become cards when a line looks like <em>Term: meaning</em>,
+              or when a line starting with <em>Q:</em> is followed by a line
+              starting with <em>A:</em>.
+            </p>
+            <p class="lecture-status" id="flashcardStatus" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="card" id="flashcardListCard">
+            <h2>All cards</h2>
+            <div class="flashcard-list" id="flashcardList"></div>
+          </div>
+        </section>
+
         <!-- FOCUS TIMER -->
         <section class="page" id="focus">
           <div class="card focus-page">
@@ -938,5 +995,6 @@
 
     <script src="supabase-config.js"></script>
     <script src="script.js"></script>
+    <script src="flashcards.js"></script>
   </body>
 </html>

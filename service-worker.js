@@ -1,8 +1,9 @@
-const CACHE_NAME = "studymate-shell-v19";
+const CACHE_NAME = "studymate-shell-v20";
 const APP_SHELL = [
   "./index.html",
   "./style.css",
   "./script.js",
+  "./flashcards.js",
   "./supabase-config.js",
   "./manifest.webmanifest",
   "./icon.svg",

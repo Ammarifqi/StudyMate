@@ -20,6 +20,8 @@ A student productivity prototype that puts tasks, a focus timer, a weekly planne
 |---|---|
 | ![Focus timer](docs/screenshot-focus.png) | <img src="docs/screenshot-mobile.png" alt="StudyMate on a phone" width="260"> |
 
+![Flashcards](docs/screenshot-flashcards.png)
+
 ## Features
 
 | Feature | Status | Notes |
@@ -29,9 +31,10 @@ A student productivity prototype that puts tasks, a focus timer, a weekly planne
 | Focus timer (5-180 min, default 25) with a 5-minute break | Working | Can be linked to a task; the break can start automatically |
 | Weekly study planner | Working | Add and remove activities; saved on this device |
 | Weekly focus goal and progress report | Working | Counts tasks and focus sessions |
+| Flashcards with spaced review | Working | Five-box (Leitner) schedule: cards you know come back later, missed cards come back today. Make cards from saved notes, add your own, export CSV. Saved on this device only |
 | Lecture timetable and audio recording | Working | Needs microphone permission and HTTPS or localhost |
 | Live transcription | Depends on browser | May use the browser's online speech service |
-| AI summary of a transcript | Not enabled | The page code is written, but the `summarize-lecture` Edge Function is not in this repository yet, so it cannot be deployed from here (see `SETUP.md`) |
+| AI summary of a transcript | Not enabled in the public demo | Code is included (page + `supabase/functions/summarize-lecture`); it needs your own Supabase project and OpenAI key (see `SETUP.md`) |
 | Sign-in and sync across devices | Not enabled | Needs a Supabase project (see `SETUP.md`) |
 | Install as an app (PWA) | Working | Offline app shell |
 
@@ -56,21 +59,24 @@ Tasks, focus sessions, the planner, lecture notes and settings are stored in you
 | `index.html` | Page structure |
 | `style.css` | Styles, light/dark themes |
 | `script.js` | App logic |
+| `flashcards.js` | Flashcard page and its spaced-review logic |
 | `service-worker.js`, `manifest.webmanifest`, icons | Offline use and installation |
 | `supabase-config.js`, `supabase-schema.sql`, `SETUP.md` | Optional sync and AI summary setup |
-| `tests/` | Browser tests (Playwright) |
+| `supabase/functions/summarize-lecture/` | Edge Function that makes the AI summary |
+| `tests/` | Browser tests (Playwright) and function tests (Node) |
 | `.github/workflows/tests.yml` | Runs the tests on every push |
 
 ## Known limitations
 
 - Feature access does not prove better grades. Controlled user trials would be needed to measure learning impact.
+- Flashcards are saved in this browser only. They are not included in **Backup JSON** and are not synced; use **Export CSV** on the Flashcards page to keep a copy.
 - Transcription quality and speed depend on the browser.
 - Mobile layouts need more testing.
 - Tested in desktop Chromium and at phone width (375px) only; other browsers and real phones are untested.
 
 ## Tests
 
-Three browser test scripts cover the timer, task link, planner, JSON import, phone-width layout, tasks, filters, exports, weekly goal, theme, lecture timetable and damaged saved data. They also run automatically on GitHub (see `.github/workflows/tests.yml`):
+Four browser test scripts and two Node test files cover the timer, task link, planner, JSON import, phone-width layout, tasks, filters, exports, weekly goal, theme, lecture timetable, damaged saved data, flashcards and the AI summary function. They also run automatically on GitHub (see `.github/workflows/tests.yml`):
 
 ```
 pip install playwright
@@ -78,6 +84,9 @@ playwright install chromium
 python3 tests/browser_test.py
 python3 tests/features_test.py
 python3 tests/storage_test.py
+python3 tests/flashcards_test.py
+node --test tests/flashcards_logic.test.js
+node --experimental-strip-types --test tests/summarize_handler.test.ts
 ```
 
 ## License

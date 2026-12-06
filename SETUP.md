@@ -22,16 +22,18 @@ Lecture schedules and notes are stored in this browser's local storage, and audi
 
 ### Enable AI summaries
 
-> **Note:** the `supabase/functions/summarize-lecture` folder is not included in this repository yet, so step 5 below cannot be completed until that function is added.
-
 AI summaries use the `supabase/functions/summarize-lecture` Edge Function and OpenAI's `gpt-4o-mini` model. A transcript is sent to OpenAI only when you request a summary. Summaries require a signed-in StudyMate account and an internet connection. Each account can make up to 10 summary requests per UTC day.
 
 1. Make sure `supabase-config.js` contains your Supabase project URL and public anon key, and that email sign-in is enabled as described above.
 2. Run the updated `supabase-schema.sql` in the Supabase SQL Editor to create the private AI usage counter and its per-account daily limit.
 3. Install and sign in to the [Supabase CLI](https://supabase.com/docs/guides/cli), then link this folder to your project with `supabase link --project-ref YOUR_PROJECT_REF`.
 4. Add your OpenAI API key as an Edge Function secret with `supabase secrets set OPENAI_API_KEY=YOUR_OPENAI_API_KEY`. Never add this secret or a Supabase service-role key to `supabase-config.js` or browser JavaScript. Set an appropriate usage budget for the OpenAI project.
-5. Deploy the function with `supabase functions deploy summarize-lecture`.
+5. Deploy the function with `supabase functions deploy summarize-lecture --no-verify-jwt`. The function checks the sign-in token itself, so the flag is safe. It avoids problems with newer Supabase key types.
+   Optional: if your site is not at `https://ammarifqi.github.io`, allow its address with `supabase secrets set ALLOWED_ORIGINS=https://your-site.example,http://localhost:8000`.
 6. Sign in to StudyMate and use **Generate AI summary** on the Lectures & Notes page. Transcripts must be 30,000 characters or fewer.
+7. If a summary fails, check the function logs in the Supabase dashboard (Edge Functions → summarize-lecture → Logs). The browser only shows a short, safe message; the details are in the logs.
+
+The function code is in `supabase/functions/summarize-lecture/`. `handler.ts` holds the checks (sign-in, size, daily limit) and `index.ts` connects them to Supabase and OpenAI. Its tests run with `node --experimental-strip-types --test tests/summarize_handler.test.ts`.
 
 ## Install the app
 
