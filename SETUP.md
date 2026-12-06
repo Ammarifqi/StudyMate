@@ -22,6 +22,8 @@ Lecture schedules and notes are stored in this browser's local storage, and audi
 
 ### Enable AI summaries
 
+> **Note:** the `supabase/functions/summarize-lecture` folder is not included in this repository yet, so step 5 below cannot be completed until that function is added.
+
 AI summaries use the `supabase/functions/summarize-lecture` Edge Function and OpenAI's `gpt-4o-mini` model. A transcript is sent to OpenAI only when you request a summary. Summaries require a signed-in StudyMate account and an internet connection. Each account can make up to 10 summary requests per UTC day.
 
 1. Make sure `supabase-config.js` contains your Supabase project URL and public anon key, and that email sign-in is enabled as described above.

@@ -4,6 +4,8 @@ A student productivity prototype that puts tasks, a focus timer, a weekly planne
 
 **Live site:** https://ammarifqi.github.io/StudyMate/
 
+![tests](https://github.com/ammarifqi/StudyMate/actions/workflows/tests.yml/badge.svg)
+
 > **Status: prototype.** Some features are still in progress (see the table below).
 
 ## Screenshots
@@ -29,7 +31,7 @@ A student productivity prototype that puts tasks, a focus timer, a weekly planne
 | Weekly focus goal and progress report | Working | Counts tasks and focus sessions |
 | Lecture timetable and audio recording | Working | Needs microphone permission and HTTPS or localhost |
 | Live transcription | Depends on browser | May use the browser's online speech service |
-| AI summary of a transcript | Not enabled | Needs a Supabase project and the `summarize-lecture` function (see `SETUP.md`) |
+| AI summary of a transcript | Not enabled | The page code is written, but the `summarize-lecture` Edge Function is not in this repository yet, so it cannot be deployed from here (see `SETUP.md`) |
 | Sign-in and sync across devices | Not enabled | Needs a Supabase project (see `SETUP.md`) |
 | Install as an app (PWA) | Working | Offline app shell |
 
@@ -56,6 +58,8 @@ Tasks, focus sessions, the planner, lecture notes and settings are stored in you
 | `script.js` | App logic |
 | `service-worker.js`, `manifest.webmanifest`, icons | Offline use and installation |
 | `supabase-config.js`, `supabase-schema.sql`, `SETUP.md` | Optional sync and AI summary setup |
+| `tests/` | Browser tests (Playwright) |
+| `.github/workflows/tests.yml` | Runs the tests on every push |
 
 ## Known limitations
 
@@ -66,13 +70,14 @@ Tasks, focus sessions, the planner, lecture notes and settings are stored in you
 
 ## Tests
 
-Two browser test scripts cover the timer, task link, planner, JSON import, phone-width layout, tasks, filters, exports, weekly goal, theme and lecture timetable:
+Three browser test scripts cover the timer, task link, planner, JSON import, phone-width layout, tasks, filters, exports, weekly goal, theme, lecture timetable and damaged saved data. They also run automatically on GitHub (see `.github/workflows/tests.yml`):
 
 ```
 pip install playwright
 playwright install chromium
 python3 tests/browser_test.py
 python3 tests/features_test.py
+python3 tests/storage_test.py
 ```
 
 ## License

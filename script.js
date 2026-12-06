@@ -113,7 +113,18 @@ function localDate(date = new Date()) {
 // DATA STORAGE
 // ==================================
 
-let tasks = JSON.parse(localStorage.getItem("studymate_tasks")) || [
+// Read JSON from local storage without crashing if the saved value is damaged.
+function readJSON(key, fallback) {
+    try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+const savedTasks = readJSON("studymate_tasks", null);
+let tasks = (Array.isArray(savedTasks) ? savedTasks : null) || [
     {
         id: 1,
         name: "Review lecture notes",
@@ -141,9 +152,7 @@ let tasks = JSON.parse(localStorage.getItem("studymate_tasks")) || [
 ];
 
 let sessions = Number(localStorage.getItem("studymate_sessions")) || 0;
-const storedSessionHistory = JSON.parse(
-    localStorage.getItem("studymate_session_history") || "[]"
-);
+const storedSessionHistory = readJSON("studymate_session_history", []);
 let sessionHistory = Array.isArray(storedSessionHistory)
     ? storedSessionHistory.filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date))
     : [];
@@ -221,7 +230,7 @@ const supabaseConfig = window.STUDYMATE_SUPABASE || {};
 const supabaseUrl = String(supabaseConfig.url || "").replace(/\/+$/, "");
 const supabaseAnonKey = String(supabaseConfig.anonKey || "");
 
-let authSession = JSON.parse(localStorage.getItem("studymate_auth") || "null");
+let authSession = readJSON("studymate_auth", null);
 let currentUser = authSession && authSession.user ? authSession.user : null;
 let authMode = "signin";
 let syncQueue = Promise.resolve();
